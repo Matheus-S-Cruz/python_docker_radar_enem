@@ -14,6 +14,7 @@ Rotas escolhidas para o Radar ENEM:
 Uso:
   python3 teste_carga_obs.py
   BASE_URL=http://localhost:5000 python3 teste_carga_obs.py
+  ROTAS="/,/health,/erro" python3 teste_carga_obs.py   # sobrescreve as rotas (CSV)
 """
 import os
 import statistics
@@ -23,7 +24,11 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 BASE_URL = os.getenv("BASE_URL", "http://localhost:5000")  # troque pela URL/porta do grupo
-ROTAS = ["/", "/health", "/erro", "/rota-inexistente-404"]
+
+# Rotas padrao do Radar ENEM; podem ser sobrescritas via ROTAS (lista separada por virgula).
+ROTAS_PADRAO = ["/", "/health", "/erro", "/rota-inexistente-404"]
+ROTAS = [r.strip() for r in os.getenv("ROTAS", "").split(",") if r.strip()] or ROTAS_PADRAO
+
 TOTAL = int(os.getenv("TOTAL_REQS", "200"))
 THREADS = int(os.getenv("THREADS", "10"))
 
