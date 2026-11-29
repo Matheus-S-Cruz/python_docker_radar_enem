@@ -54,7 +54,7 @@ O laboratório (pasta `war-room/`) sobe o Radar ENEM em contêiner (app Flask na
 
 ### Item 3 — Caça às Chaves e Shift-Left
 
-- **Varredura do histórico (gitleaks):** **limpo (`leaks found: 0`)** — 24 commits / ~7,71 MB varridos; nenhuma credencial real no histórico.
+- **Varredura do histórico (gitleaks):** **limpo (`leaks found: 0`)** — 25 commits / ~7,71 MB varridos; nenhuma credencial real no histórico.
 - **Pre-commit instalado:** sim — gancho `.git/hooks/pre-commit` com `gitleaks protect --staged`.
 - **Prova de Fogo (commit falso):** **commit BLOQUEADO** — a chave fictícia `AWS_SECRET=AKIAIOSFODNN7EXAMPLE` em `teste_vazamento.txt` foi detectada (`RuleID: radar-aws-access-key`) e o commit abortado.
 - **`.env` protegido:** sim — a regra `*.env` do `.gitignore` cobre `war-room/.env`; o `.env.example` traz apenas os **nomes** das chaves, sem valores.
