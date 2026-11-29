@@ -7,8 +7,9 @@
 
 **Grupo:** Matheus Silva da Cruz · Nicolas André Krause de Mello · João Paulo Araujo Cappeletti
 **Período da entrega (AVA):** aberto em 27/11/2026 · vencimento em 04/12/2026
-**Repositório:** https://github.com/Matheus-S-Cruz/python_docker_radar_enem
+**Repositório do projeto Radar ENEM:** https://github.com/joaopaulo0611/facilita-enem
 **URL pública do Radar ENEM:**
+
 - Frontend: https://facilita-enem-eta.vercel.app/
 - Backend (API/docs): https://radar-enem-api.onrender.com/docs
 
