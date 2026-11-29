@@ -5,10 +5,9 @@
 **Grupo:** Matheus Silva da Cruz, Nicolas André Krause de Mello e João Paulo Araujo Cappeletti
 **Data:** ⬜ _preencher na entrega_
 
-> Partes que dependem de decisão de projeto já estão preenchidas. Os campos marcados
-> com **⬜ [PREENCHER AO RODAR]** exigem a execução real dos scripts num ambiente com
-> Docker — cole aí o número/saída de verdade (não há como simular honestamente o
-> `docker stats`, o teste de portas ou o MTTR).
+> Todos os desafios foram executados no Codespace (Docker) e os resultados reais estão
+> preenchidos abaixo. Faltam apenas: a **Data** da entrega e o **commit próprio do João
+> Paulo** (rastreabilidade individual), ambos marcados com ⬜.
 
 ---
 
@@ -16,10 +15,10 @@
 
 ### Item 3 — Caça às Chaves e Shift-Left
 
-- **Varredura do histórico (gitleaks):** ⬜ [PREENCHER AO RODAR `scripts/01_auditar_segredos.sh`] — resultado esperado: **limpo (0 leaks)**; nenhuma credencial real foi commitada neste repositório. Print `01_gitleaks_limpo.png`.
+- **Varredura do histórico (gitleaks):** **limpo (`leaks found: 0`)** após o ajuste da allowlist. 24 commits / ~7,71 MB varridos; nenhuma credencial real no histórico. O único achado anterior era a chave de **exemplo** da AWS dentro do `scripts/03_prova_de_fogo.sh` (falso positivo, hoje na allowlist). Print `01_gitleaks_limpo.png`.
 - **Pre-commit instalado:** sim — `scripts/02_instalar_hook.sh` grava o gancho em `.git/hooks/pre-commit` com `gitleaks protect --staged` (cai para o gitleaks via Docker quando não há binário local).
-- **Prova de Fogo (commit falso):** ⬜ [PREENCHER AO RODAR `scripts/03_prova_de_fogo.sh`] — resultado esperado: **commit BLOQUEADO** ao tentar versionar a chave fictícia `AWS_SECRET=AKIAIOSFODNN7EXAMPLE`. Print `02_commit_bloqueado.png`.
-- **`.env` protegido:** ⬜ [COLAR a saída de `git check-ignore -v war-room/.env`] — esperado: a regra do `.gitignore` casa com `war-room/.env`, confirmando que o arquivo de segredos está fora do versionamento.
+- **Prova de Fogo (commit falso):** **commit BLOQUEADO** — ao adicionar `teste_vazamento.txt` com `AWS_SECRET=AKIAIOSFODNN7EXAMPLE`, o hook detectou (`RuleID: radar-aws-access-key`, `leaks found: 1`) e **abortou o commit** (`>>> COMMIT BLOQUEADO`). Print `02_commit_bloqueado.png`.
+- **`.env` protegido:** sim — `git check-ignore -v` aponta a regra `*.env` do `.gitignore` da `war-room` casando com `war-room/.env`, confirmando que o arquivo de segredos fica fora do versionamento.
 
 **Plano de Correção (se houver segredo real no histórico):**
 
@@ -29,9 +28,9 @@
 
 ### Itens 1 e 2 — Portas, Redes e Camadas Docker
 
-- **Teste negativo (host → banco/cache):** ⬜ [PREENCHER AO RODAR `scripts/04_auditar_portas_camadas.sh`] — esperado: 5432 → **BLOQUEADO (OK)** · 6379 → **BLOQUEADO (OK)**. No `docker-compose.yml`, nem o `db` nem o `cache` publicam `ports:`, então não há como alcançá-los a partir do host.
-- **Rede interna:** `radar-back` com `Internal=true`? **sim** — declarada como `internal: true` no compose; só a app (`radar`) fica também na `radar-front` e publica a única porta (5000).
-- **Camadas da imagem (`docker history`):** ⬜ [PREENCHER AO RODAR] — esperado: **nenhum segredo encontrado**. O `Dockerfile` não usa `ENV`/`ARG` com credenciais; os segredos entram só em runtime via `env_file`.
+- **Teste negativo (host → banco/cache):** 5432 → **BLOQUEADO (OK)** · 6379 → **BLOQUEADO (OK)**. No `docker ps`, só o `radar-enem` publica porta (`0.0.0.0:5000->5000`); `radar-db` e `radar-cache` expõem a porta apenas internamente (`5432/tcp`, `6379/tcp`), sem publicação no host.
+- **Rede interna:** `radar-back` com `Internal=true`? **sim** — confirmado por `docker network inspect` (`radar-back -> Internal=true`); só a app (`radar`) fica também na `radar-front` e publica a única porta (5000).
+- **Camadas da imagem (`docker history`):** **nenhum segredo encontrado**. O `Dockerfile` não usa `ENV`/`ARG` com credenciais; os segredos entram só em runtime via `env_file`. (A imagem base do Python traz `ENV GPG_KEY=` público e `libssl-dev` no apt — não são segredos.)
 - Prints: `03_portas_isolamento.png`, `04_camadas_limpa.png`.
 
 ### Item 4 — Matriz de Permissões IAM (menor privilégio)
@@ -79,16 +78,16 @@ de `DATABASE_URL`/`SECRET_KEY`, apenas se foram injetados (`true/false`).
 
 **Relatório do incidente:**
 
-> ⬜ [PREENCHER AO RODAR `scripts/06_chaos.sh`] — o exemplo abaixo assume a **Falha C (crash/OOM)**;
-> ajuste conforme a falha que o sabotador injetar (A = queda de rede/502, B = congelamento/timeout).
+> Incidente real simulado com `scripts/06_chaos.sh` (Falha C — crash). A Regra de Ouro foi
+> respeitada: diagnóstico (status + logs + inspect) feito **antes** de recuperar.
 
 | Campo | Registro da equipe |
 |-------|--------------------|
-| Falha injetada (A/B/C) | ⬜ _ex.: C — crash (`docker stop` / `--memory` insuficiente)_ |
-| Sintoma observado (`curl /health`, `docker ps`) | ⬜ _ex.: `/health` sem resposta (connection refused); container fora de `docker ps`_ |
-| Causa raiz (linha de log / `inspect` que comprovou) | ⬜ _ex.: `docker inspect` → `State.Status=exited`, `OOMKilled=true`, `ExitCode=137`_ |
-| Ação de recuperação aplicada | ⬜ _ex.: `docker start radar-enem` (ou `network connect` / `unpause` conforme a falha)_ |
-| MTTR (detecção → recuperação) | ⬜ _s (medido pelo script)_ |
+| Falha injetada (A/B/C) | **C** — crash do serviço (`docker stop radar-enem`) |
+| Sintoma observado (`curl /health`, `docker ps`) | `curl /health` → **sem resposta** (serviço indisponível); `radar-enem` **ausente** do `docker ps` (só `radar-db` e `radar-cache` no ar) |
+| Causa raiz (linha de log / `inspect` que comprovou) | `docker inspect` → **`Status=exited \| OOMKilled=false \| ExitCode=137 \| Paused=false`**. O `ExitCode=137` (SIGKILL) com `OOMKilled=false` comprova parada externa do processo, não falta de memória |
+| Ação de recuperação aplicada | `docker start radar-enem` → validação aguardando `GET /health = 200` |
+| MTTR (detecção → recuperação) | **2 segundos** |
 
 **Especificação do Alerta Operacional (Item 6):**
 
