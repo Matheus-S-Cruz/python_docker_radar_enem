@@ -13,10 +13,20 @@ echo
 
 echo "===== (2) Caca a segredos nas camadas da imagem ($IMAGEM) ====="
 if docker image inspect "$IMAGEM" >/dev/null 2>&1; then
-  if docker history --no-trunc "$IMAGEM" | grep -iE "pass|secret|key|token|AKIA|env=" ; then
+  # Procura ATRIBUICAO de segredo gravada numa camada (ex.: SECRET=valor, PASSWORD=valor,
+  # TOKEN=valor, API_KEY=valor) ou uma chave de acesso AWS (AKIA/ASIA + 16 chars).
+  # Evita falsos positivos da imagem base oficial do Python, que legitimamente traz
+  # 'ENV GPG_KEY=...' (chave PUBLICA de verificacao, nao e segredo) e pacotes como
+  # 'libssl-dev' no apt-get (a palavra "ssl" nao e credencial).
+  ACHADOS="$(docker history --no-trunc "$IMAGEM" \
+    | grep -ivE "GPG_KEY|libssl-dev|openssl|ssl-dev" \
+    | grep -iE "(password|passwd|secret|token|api[_-]?key|aws_secret)=[^ '\"]+|(AKIA|ASIA)[A-Z0-9]{16}" || true)"
+  if [ -n "$ACHADOS" ]; then
+    echo "$ACHADOS"
     echo ">>> ATENCAO: possivel segredo encontrado nas camadas! Refatore o Dockerfile."
   else
     echo ">>> OK: nenhuma credencial encontrada nas camadas da imagem."
+    echo "    (A imagem base do Python traz 'ENV GPG_KEY=' publico e 'libssl-dev'; nao sao segredos.)"
   fi
 else
   echo ">>> Imagem $IMAGEM nao encontrada. Rode 'docker compose up -d --build' antes."
