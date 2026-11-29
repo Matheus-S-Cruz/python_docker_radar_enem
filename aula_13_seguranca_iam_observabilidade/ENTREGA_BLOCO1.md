@@ -221,4 +221,4 @@ ENEM, atendendo à rastreabilidade individual exigida pelo roteiro.
 |-----------|-------------------------------|---------------------------|
 | Matheus Silva da Cruz | Estrutura do laboratório da Aula 13 (`war-room/`): `docker-compose.yml` com rede interna, app Flask + `Dockerfile`, scripts `01`–`06`, política IAM e o README com o roteiro de execução | `532e72a` (branch `aula-13-seguranca-iam-observabilidade`, PR #9) |
 | Nicolas André Krause de Mello | Execução no Codespace e documentação: preenchimento do `RELATORIO.md` (telemetria, Chaos/MTTR, IAM, FinOps), `fix` do gitleaks e da auditoria de camadas, devcontainer, as 9 evidências (prints) e o esqueleto do `ENTREGA_BLOCO1.md` | `6eb7737`, `3c76af1`, `c2af8f2`, `576086b`, `93c4c4f`, `ac174b8`, `991c396`, `265b4be` (PRs #10–#18) |
-| João Paulo Araujo Cappeletti | Contribuição no código-base do projeto Radar ENEM (app e scripts de carga) | `efac095` |
+| João Paulo Araujo Cappeletti | Ajuste no script de carga da Aula 13: rotas configuráveis via variável `ROTAS` no `war-room/scripts/teste_carga_obs.py` | `9891674` (branch `chore/jp-ajuste-carga`, PR #21) |
