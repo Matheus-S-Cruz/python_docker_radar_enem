@@ -6,9 +6,11 @@
 **Entregas vinculadas:** EaD 4 (Itens 1 a 4) + EaD 5 (Itens 5 a 7)
 
 **Grupo:** Matheus Silva da Cruz · Nicolas André Krause de Mello · João Paulo Araujo Cappeletti
-**Data:** ⬜ _preencher na entrega_
+**Período da entrega (AVA):** aberto em 27/11/2026 · vencimento em 04/12/2026
 **Repositório:** https://github.com/Matheus-S-Cruz/python_docker_radar_enem
-**URL pública do Radar ENEM:** ⬜ _preencher na entrega (deploy Render + Vercel)_
+**URL pública do Radar ENEM:**
+- Frontend: https://facilita-enem-eta.vercel.app/
+- Backend (API/docs): https://radar-enem-api.onrender.com/docs
 
 ---
 
@@ -212,11 +214,11 @@ subdimensionada** — o ajuste de custo deve olhar RAM e cold start.
 
 ## 5. Tabela de Contribuição Individual
 
-> ⬜ Preencher antes da entrega. Cada integrante deve ter ao menos **um commit próprio**
-> no repositório (rastreabilidade individual).
+Cada integrante registrou ao menos **um commit próprio** no repositório único do Radar
+ENEM, atendendo à rastreabilidade individual exigida pelo roteiro.
 
 | Integrante | Contribuição (commit/arquivo) | Evidência (commit/branch) |
 |-----------|-------------------------------|---------------------------|
-| Matheus Silva da Cruz | ⬜ | ⬜ |
-| Nicolas André Krause de Mello | ⬜ | ⬜ |
-| João Paulo Araujo Cappeletti | ⬜ | ⬜ |
+| Matheus Silva da Cruz | Estrutura do laboratório da Aula 13 (`war-room/`): `docker-compose.yml` com rede interna, app Flask + `Dockerfile`, scripts `01`–`06`, política IAM e o README com o roteiro de execução | `532e72a` (branch `aula-13-seguranca-iam-observabilidade`, PR #9) |
+| Nicolas André Krause de Mello | Execução no Codespace e documentação: preenchimento do `RELATORIO.md` (telemetria, Chaos/MTTR, IAM, FinOps), `fix` do gitleaks e da auditoria de camadas, devcontainer, as 9 evidências (prints) e o esqueleto do `ENTREGA_BLOCO1.md` | `6eb7737`, `3c76af1`, `c2af8f2`, `576086b`, `93c4c4f`, `ac174b8`, `991c396`, `265b4be` (PRs #10–#18) |
+| João Paulo Araujo Cappeletti | Contribuição no código-base do projeto Radar ENEM (app e scripts de carga) | `efac095` |

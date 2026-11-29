@@ -3,11 +3,12 @@
 **Projeto:** Radar ENEM — Computação em Nuvem (4ª fase CDIA)
 **Bloco 1 do Checklist Unificado:** Itens 1 a 7 (EaD 4 e EaD 5)
 **Grupo:** Matheus Silva da Cruz, Nicolas André Krause de Mello e João Paulo Araujo Cappeletti
-**Data:** ⬜ _preencher na entrega_
+**Período da entrega (AVA):** aberto em 27/11/2026 · vencimento em 04/12/2026
+**URL pública:** frontend https://facilita-enem-eta.vercel.app/ · backend https://radar-enem-api.onrender.com/docs
 
 > Todos os desafios foram executados no Codespace (Docker) e os resultados reais estão
-> preenchidos abaixo. Faltam apenas: a **Data** da entrega e o **commit próprio do João
-> Paulo** (rastreabilidade individual), ambos marcados com ⬜.
+> preenchidos abaixo. A Tabela de Contribuição Individual exigida pelo roteiro está no
+> documento consolidado `ENTREGA_BLOCO1.md`.
 
 ---
 
