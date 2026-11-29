@@ -117,15 +117,3 @@ memória levemente subdimensionada** — o ajuste de custo deve olhar RAM e cold
 
 - **Gatilho de alerta de orçamento:** alertar ao atingir **70% do teto mensal** definido (ex.: num teto hipotético de US$ 25/mês de um tier pago, alerta em ~US$ 17,50) — enquanto tudo é Free, o "teto" é o limite de RAM/banda do plano gratuito.
 - **≥ 2 riscos de cobrança invisível:** (1) **instância ociosa 24/7** ao migrar o Render para tier pago sem necessidade real; (2) **tráfego de saída / egress** e builds no Vercel se o acesso disparar no lançamento. (Bônus: snapshot/volume órfão de banco caso venha a existir um Postgres gerenciado no futuro.)
-
----
-
-## Tabela de Contribuição Individual
-
-> ⬜ Cada integrante registra ao menos **um commit próprio** (rastreabilidade individual do roteiro).
-
-| Integrante | Contribuição (commit/arquivo) | Evidência |
-|-----------|-------------------------------|-----------|
-| Matheus Silva da Cruz | Estrutura da Aula 13 (war-room): `docker-compose.yml`, app Flask, Dockerfile, scripts 01–06 e policy IAM | Commits da branch `aula-13-seguranca-iam-observabilidade` |
-| Nicolas André Krause de Mello | Preenchimento do `RELATORIO.md` (Matriz IAM, anti-BOLA, alerta operacional e tabela FinOps) | Este commit (`docs/relatorio-aula13-war-room`) |
-| João Paulo Araujo Cappeletti | ⬜ _registrar um commit próprio (ex.: ajuste no `.env.example`, no `teste_carga_obs.py` ou nas evidências)_ | ⬜ |
