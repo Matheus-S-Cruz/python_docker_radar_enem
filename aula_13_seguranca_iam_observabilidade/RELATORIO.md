@@ -61,19 +61,19 @@ de `DATABASE_URL`/`SECRET_KEY`, apenas se foram injetados (`true/false`).
 
 ### Item 5 — Telemetria sob carga (repouso × rajada de 200 reqs)
 
-> ⬜ [PREENCHER AO RODAR `scripts/05_observabilidade.sh`] — copie os dois `docker stats --no-stream`
-> (repouso e durante a rajada) e a saída do `teste_carga_obs.py`.
+> Medições reais coletadas com `scripts/05_observabilidade.sh` (container `radar-enem`,
+> rajada de 200 reqs / 10 threads). Limite de RAM do host no Codespace: ~7,76 GiB.
 
 | Métrica Coletada | Repouso (sem carga) | Durante Rajada (200 reqs) | Diagnóstico Técnico |
 |------------------|---------------------|---------------------------|---------------------|
-| CPU (%) | ⬜ | ⬜ | Sobe na rajada e volta ao repouso ao fim; app leve, sem vazamento de CPU. |
-| Memória RAM (Usada / Limite) | ⬜ | ⬜ | RAM praticamente estável entre repouso e carga = sem *leak* de memória. |
-| NET I/O | ⬜ | ⬜ | Cresce proporcional às 200 requisições; coerente com o volume do teste. |
-| Latência Média / p95 (ms) | — | ⬜ | p95 é o indicador da cauda: usar como base do limiar de alerta do Item 6. |
-| HTTP (2xx / 4xx / 5xx) | — | ⬜ | ~2/3 em 2xx (`/` e `/health`) e ~1/3 em 4xx/5xx (rota 404 + `/erro`), comprovando observabilidade sob erro. |
+| CPU (%) | 0,01% | 0,01% | App extremamente leve; a rajada não gera pressão de CPU mensurável. |
+| Memória RAM (Usada / Limite) | 26,52 MiB / 7,76 GiB (0,33%) | 27,17 MiB / 7,76 GiB (0,34%) | RAM praticamente estável entre repouso e carga (+0,65 MiB) = sem *leak* de memória. |
+| NET I/O | 3,19 kB / 252 B | 122 kB / 127 kB | Cresce proporcional às 200 requisições; coerente com o volume do teste. |
+| Latência Média / p95 (ms) | — | Média 16,7 ms · p95 29,7 ms · Máx 42,3 ms | Latência baixa e cauda curta (p95 ≈ 30 ms); p95 usado como base do limiar de alerta (Item 6). |
+| HTTP (2xx / 4xx / 5xx) | — | 2xx: 100 · 4xx: 50 · 5xx: 50 | 50% em 2xx (`/` e `/health`) e 50% em 4xx/5xx (rota 404 + `/erro`), comprovando observabilidade sob erro. |
 
-- Saída do `teste_carga_obs.py`: ⬜ [COLAR "Status HTTP (famílias)" e a linha de Média/p95/Max].
-- Logs reais (sucesso + erro `/erro`): print `07_logs_erro.png`.
+- Saída do `teste_carga_obs.py`: `Status HTTP (famílias): {'2xx': 100, '4xx': 50, '5xx': 50, 'falha(0)': 0}` · `Média: 16.7 ms | p95: 29.7 ms | Máx: 42.3 ms`.
+- Logs reais (sucesso + erro `/erro`): aparecem linhas `GET / -> 200`, `GET /rota-inexistente-404 -> 404` e `ERROR | GET /erro -> 500 (falha proposital...)`. Print `07_logs_erro.png`.
 
 ### Itens 5 e 6 — Chaos Engineering + Alerta
 
@@ -101,12 +101,14 @@ de `DATABASE_URL`/`SECRET_KEY`, apenas se foram injetados (`true/false`).
 
 ### Item 7 — Auditoria FinOps
 
-**Diagnóstico de dimensionamento (com base no Item 5):** a arquitetura de produção
-(Render Free para a API + Vercel para o front) está **adequada/levemente subdimensionada**
-para o uso atual: a API carrega a Gold em memória com pico de ~400 MB contra o limite de
-512 MB do plano Free do Render (folga pequena), e o plano Free hiberna após inatividade
-(cold start). Para um lançamento público com pico de acessos, o ponto de atenção é a
-**memória** (margem apertada) e a **latência do primeiro acesso** após hibernar.
+**Diagnóstico de dimensionamento (com base no Item 5):** no laboratório, a app
+provou-se **muito leve** — CPU ~0,01% e RAM ~27 MiB mesmo sob a rajada de 200 reqs,
+com p95 de ~30 ms. Se a arquitetura de produção fosse dimensionada só por esse perfil,
+estaria **superdimensionada**. Porém, a API real de produção carrega a **Gold em memória**
+(~400 MB de pico) contra o limite de **512 MB do plano Free do Render**: aí a folga fica
+**apertada** e o fator crítico passa a ser a **memória**, não a CPU. O plano Free ainda
+hiberna por inatividade (cold start no 1º acesso). Conclusão: **CPU superdimensionada,
+memória levemente subdimensionada** — o ajuste de custo deve olhar RAM e cold start, não CPU.
 
 | Serviço / Recurso | Camada | Tier / Config. | Custo/Mês | Risco de Ociosidade | Medida de Contenção |
 |-------------------|--------|----------------|-----------|---------------------|---------------------|
