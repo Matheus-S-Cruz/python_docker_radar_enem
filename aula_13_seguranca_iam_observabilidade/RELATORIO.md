@@ -16,9 +16,9 @@
 
 ### Item 3 — Caça às Chaves e Shift-Left
 
-- **Varredura do histórico (gitleaks):** **limpo (`leaks found: 0`)** após o ajuste da allowlist. 24 commits / ~7,71 MB varridos; nenhuma credencial real no histórico. O único achado anterior era a chave de **exemplo** da AWS dentro do `scripts/03_prova_de_fogo.sh` (falso positivo, hoje na allowlist). Print `01_gitleaks_limpo.png`.
+- **Varredura do histórico (gitleaks):** **limpo (`leaks found: 0`)** após o ajuste da allowlist. 25 commits / ~7,71 MB varridos; nenhuma credencial real no histórico. O único achado anterior era a chave de **exemplo** da AWS dentro do `scripts/03_prova_de_fogo.sh` (falso positivo, hoje na allowlist). Print `print1.png`.
 - **Pre-commit instalado:** sim — `scripts/02_instalar_hook.sh` grava o gancho em `.git/hooks/pre-commit` com `gitleaks protect --staged` (cai para o gitleaks via Docker quando não há binário local).
-- **Prova de Fogo (commit falso):** **commit BLOQUEADO** — ao adicionar `teste_vazamento.txt` com `AWS_SECRET=AKIAIOSFODNN7EXAMPLE`, o hook detectou (`RuleID: radar-aws-access-key`, `leaks found: 1`) e **abortou o commit** (`>>> COMMIT BLOQUEADO`). Print `02_commit_bloqueado.png`.
+- **Prova de Fogo (commit falso):** **commit BLOQUEADO** — ao adicionar `teste_vazamento.txt` com `AWS_SECRET=AKIAIOSFODNN7EXAMPLE`, o hook detectou (`RuleID: radar-aws-access-key`, `leaks found: 1`) e **abortou o commit** (`>>> COMMIT BLOQUEADO`). Print `print2.png`.
 - **`.env` protegido:** sim — `git check-ignore -v` aponta a regra `*.env` do `.gitignore` da `war-room` casando com `war-room/.env`, confirmando que o arquivo de segredos fica fora do versionamento.
 
 **Plano de Correção (se houver segredo real no histórico):**
@@ -32,7 +32,7 @@
 - **Teste negativo (host → banco/cache):** 5432 → **BLOQUEADO (OK)** · 6379 → **BLOQUEADO (OK)**. No `docker ps`, só o `radar-enem` publica porta (`0.0.0.0:5000->5000`); `radar-db` e `radar-cache` expõem a porta apenas internamente (`5432/tcp`, `6379/tcp`), sem publicação no host.
 - **Rede interna:** `radar-back` com `Internal=true`? **sim** — confirmado por `docker network inspect` (`radar-back -> Internal=true`); só a app (`radar`) fica também na `radar-front` e publica a única porta (5000).
 - **Camadas da imagem (`docker history`):** **nenhum segredo encontrado**. O `Dockerfile` não usa `ENV`/`ARG` com credenciais; os segredos entram só em runtime via `env_file`. (A imagem base do Python traz `ENV GPG_KEY=` público e `libssl-dev` no apt — não são segredos.)
-- Prints: `03_portas_isolamento.png`, `04_camadas_limpa.png`.
+- Prints: `print3_4.png` (portas/isolamento e camadas da imagem).
 
 ### Item 4 — Matriz de Permissões IAM (menor privilégio)
 
@@ -73,7 +73,7 @@ de `DATABASE_URL`/`SECRET_KEY`, apenas se foram injetados (`true/false`).
 | HTTP (2xx / 4xx / 5xx) | — | 2xx: 100 · 4xx: 50 · 5xx: 50 | 50% em 2xx (`/` e `/health`) e 50% em 4xx/5xx (rota 404 + `/erro`), comprovando observabilidade sob erro. |
 
 - Saída do `teste_carga_obs.py`: `Status HTTP (famílias): {'2xx': 100, '4xx': 50, '5xx': 50, 'falha(0)': 0}` · `Média: 16.7 ms | p95: 29.7 ms | Máx: 42.3 ms`.
-- Logs reais (sucesso + erro `/erro`): aparecem linhas `GET / -> 200`, `GET /rota-inexistente-404 -> 404` e `ERROR | GET /erro -> 500 (falha proposital...)`. Print `07_logs_erro.png`.
+- Logs reais (sucesso + erro `/erro`): aparecem linhas `GET / -> 200`, `GET /rota-inexistente-404 -> 404` e `ERROR | GET /erro -> 500 (falha proposital...)`. Print `print7.png`.
 
 ### Itens 5 e 6 — Chaos Engineering + Alerta
 
