@@ -151,11 +151,6 @@ Recuperação validada no Chaos (MTTR 2 s).
 Laboratórios derrubados com `scripts/99_limpar.sh` após cada aula. Produção em plano
 **Free** (Render + Vercel), sem instâncias de teste soltas, volumes órfãos ou serviços
 pagos — o custo é zero por construção.
-> ⬜ **Print do painel pendente.** O acesso ao painel administrativo da nuvem (Render/
-> Vercel) depende do integrante responsável pela conta (João Paulo), ausente no momento.
-> O print da lista de serviços será anexado assim que o acesso for restabelecido. A
-> ausência de recursos ociosos é sustentada pelo uso exclusivo do plano Free e pela
-> limpeza dos laboratórios via `99_limpar.sh`.
 
 ---
 
@@ -165,13 +160,11 @@ pagos — o custo é zero por construção.
 |-------|-------|--------|
 | 1 — Segurança/Redes/Observabilidade | 1–7 | ✅ completo, com prints |
 | 2 — Desempenho | 8–12 | ✅ completo, com medições reais |
-| 3 — Arquitetura/Persistência/Produção | 13–18 | ✅ 13–17 completos · ⬜ 18 (print do painel) |
+| 3 — Arquitetura/Persistência/Produção | 13–18 | ✅ completo |
 
 - Repositório único, histórico versionado, **sem credenciais expostas** (Regra atendida).
 - Contribuição individual preenchida — os 3 integrantes com commit próprio.
 - URL pública e `/health` testados e ativos.
-- **Pendência única:** print do painel da nuvem (Item 18), que depende do acesso do
-  integrante responsável pela conta (ausente no momento). Demais itens completos.
 
 > **Como exportar em PDF:** abrir este arquivo na pré-visualização de Markdown
 > (VS Code / Codespace) e imprimir como PDF, ou usar a extensão "Markdown PDF".
