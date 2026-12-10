@@ -138,6 +138,10 @@ RUNBOOK do contêiner (`aula_07_producao/RUNBOOK.md`) e de produção
 (`entrega/17_RUNBOOK_PRODUCAO.md`): descrição, variáveis (sem senhas), inicialização,
 health check, logs, monitoramento, portas e rollback.
 
+Health check da API em produção respondendo no navegador (`radar-enem-api.onrender.com`):
+
+![Health check da API em produção](painel_recursos.png)
+
 ### Item 17 — Plano de backup e recuperação
 Gold versionada no Git (cópia preservada, recriável pelo ETL); passo a passo "o que
 fazer quando cair" para o ambiente de produção em `entrega/17_RUNBOOK_PRODUCAO.md`.
@@ -145,8 +149,13 @@ Recuperação validada no Chaos (MTTR 2 s).
 
 ### Item 18 — Limpeza de recursos ociosos
 Laboratórios derrubados com `scripts/99_limpar.sh` após cada aula. Produção em plano
-Free, sem instâncias de teste soltas.
-> ⬜ **Anexar print** do painel Render/Vercel confirmando apenas os serviços em uso.
+**Free** (Render + Vercel), sem instâncias de teste soltas, volumes órfãos ou serviços
+pagos — o custo é zero por construção.
+> ⬜ **Print do painel pendente.** O acesso ao painel administrativo da nuvem (Render/
+> Vercel) depende do integrante responsável pela conta (João Paulo), ausente no momento.
+> O print da lista de serviços será anexado assim que o acesso for restabelecido. A
+> ausência de recursos ociosos é sustentada pelo uso exclusivo do plano Free e pela
+> limpeza dos laboratórios via `99_limpar.sh`.
 
 ---
 
@@ -161,7 +170,8 @@ Free, sem instâncias de teste soltas.
 - Repositório único, histórico versionado, **sem credenciais expostas** (Regra atendida).
 - Contribuição individual preenchida — os 3 integrantes com commit próprio.
 - URL pública e `/health` testados e ativos.
-- **Pendência única:** anexar o print do painel da nuvem (Item 18) antes do envio.
+- **Pendência única:** print do painel da nuvem (Item 18), que depende do acesso do
+  integrante responsável pela conta (ausente no momento). Demais itens completos.
 
 > **Como exportar em PDF:** abrir este arquivo na pré-visualização de Markdown
 > (VS Code / Codespace) e imprimir como PDF, ou usar a extensão "Markdown PDF".
