@@ -6,7 +6,7 @@
 
 - **Repositório (laboratórios de nuvem):** https://github.com/Matheus-S-Cruz/python_docker_radar_enem
 - **Repositório (aplicação Radar ENEM):** https://github.com/joaopaulo0611/facilita-enem
-- **URL pública (front):** https://facilita-enem.vercel.app
+- **URL pública (front):** https://facilita-enem-eta.vercel.app
 - **URL pública (API / health):** https://radar-enem-api.onrender.com/ · docs em `/docs`
 
 > **Legenda de status:** ✅ pronto (evidência no repo) · ⚠️ parcial (precisa de ajuste/print) · ❌ a fazer.
@@ -103,7 +103,7 @@ usa **formato colunar Parquet** na camada Gold — pré-cálculo das estatístic
 ## Bloco 3 — Base Arquitetural, Persistência e Produção (Inc. 1, 2, 3 e 7)
 
 ### Item 13 — URL pública funcional e processo de deploy ✅
-Aplicação no ar: front em **https://facilita-enem.vercel.app**, API em
+Aplicação no ar: front em **https://facilita-enem-eta.vercel.app**, API em
 **https://radar-enem-api.onrender.com** (health em `/`, docs em `/docs`). Deploy
 documentado (Render + Vercel, variáveis de ambiente, rewrite de `/api`).
 - **Evidências:** `facilita-enem/DEPLOY.md` · `render.yaml` · `facilita-frontend/vercel.json`.
