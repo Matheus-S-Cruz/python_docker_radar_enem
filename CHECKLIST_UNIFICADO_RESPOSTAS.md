@@ -84,19 +84,20 @@ com histograma, a partir da Gold em memória. (Alternativa: `/api/modulos/*` com
 socioeconômico.)
 
 ### Item 10 — Medição de linha de base (Antes) ⚠️
-Base de latência já medida no laboratório (rajada de 200 reqs): **média 16,7 ms, p95
-29,7 ms** (`print6.png`). 
-- **A fazer:** medir especificamente a rota `/api/radar` na API real (≥ 3 execuções) e registrar em tabela.
+Medição real da rota `/api/radar` na API em produção (Render), 3 execuções:
+302,55 ms · 275,38 ms · 389,27 ms (**média ~322 ms**, TTFB ~317 ms).
+- **Evidência:** `entrega/10_12_DESEMPENHO.md` + prints da aba Network→Timing do DevTools.
 
 ### Item 11 — Melhoria técnica aplicada ✅ (já existe no projeto)
 A aplicação **carrega a Gold em memória uma única vez** (`@lru_cache` em `obter_gold`) e
 usa **formato colunar Parquet** na camada Gold — pré-cálculo das estatísticas no ETL
 (medalhão Bronze→Silver→Gold) em vez de reprocessar microdados a cada requisição.
-- **Evidências:** `facilita-backend/dependencias.py` (lru_cache), camada `data/gold/` em Parquet.
-- **A fazer:** registrar a evidência "antes × depois" formalmente (item 12).
+- **Evidências:** `facilita-backend/dependencias.py` (lru_cache), camada `data/gold/` em Parquet · `entrega/10_12_DESEMPENHO.md`.
 
-### Item 12 — Comparativo de resultados (Antes × Depois) ❌
-- **A fazer:** tabela comparando latência antes e depois de uma melhoria concreta (ex.: sem cache da Gold × com cache), com análise desempenho × custo.
+### Item 12 — Comparativo de resultados (Antes × Depois) ✅
+Tabela antes (1ª carga, sem cache → cold start em segundos) × depois (quente, com cache
+→ ~322 ms) com análise desempenho × custo e revisão arquitetural.
+- **Evidência:** `entrega/10_12_DESEMPENHO.md`.
 
 ---
 
@@ -149,10 +150,14 @@ aula (sem recursos ociosos deixados).
 | Bloco | Itens | Prontos ✅ | Parciais ⚠️ | A fazer ❌ |
 |-------|-------|-----------|-------------|-----------|
 | 1 — Segurança/Redes/Observabilidade | 1–7 | 1,2,3,4,5,6,7 | — | — |
-| 2 — Desempenho | 8–12 | 9, 11 | 8, 10 | 12 |
-| 3 — Arquitetura/Persistência/Produção | 13–18 | 13, 16 | 14, 15, 17, 18 | — |
+| 2 — Desempenho | 8–12 | 8, 9, 10, 11, 12 | — | — |
+| 3 — Arquitetura/Persistência/Produção | 13–18 | 13, 14, 15, 16, 17 | 18 | — |
 
-**Bloco 1 (o foco da Aula 13): 100% coberto.** Os pontos em aberto concentram-se nos
-Blocos 2 e 3 (desempenho e produção), que dependem de: 1 diagrama final, prints do
-navegador e do painel da nuvem, a tabela antes×depois e a adaptação do RUNBOOK para o
-ambiente de produção.
+> Documentação dos itens 8, 14, 15, 17 na pasta `entrega/`; itens 10 e 12 em
+> `entrega/10_12_DESEMPENHO.md`.
+
+**Quase tudo coberto.** Resta apenas o que depende de ação manual, não de documentação:
+- **Item 18** — print do painel Render/Vercel mostrando que não há recursos ociosos.
+- **Prints** do item 13 (site no navegador — já capturados nas medições de desempenho) para anexar ao PDF.
+- **Commit próprio do João Paulo** (rastreabilidade individual).
+- Preencher a **Data** e a **Tabela de Contribuição** no documento de entrega.
