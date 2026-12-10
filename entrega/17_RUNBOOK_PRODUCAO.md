@@ -7,7 +7,7 @@ Runbook do ambiente **em produção** (Render + Vercel). Complementa o
 
 ## 1. Descrição do serviço
 
-- **Front-end:** React + Vite, hospedado no **Vercel** — https://facilita-enem.vercel.app
+- **Front-end:** React + Vite, hospedado no **Vercel** — https://facilita-enem-eta.vercel.app
 - **Back-end:** API FastAPI (Uvicorn), hospedado no **Render** — https://radar-enem-api.onrender.com
 - A API lê a **Gold** (Parquet, ~16 MB) em memória e calcula percentil/Z-Score.
 
@@ -47,7 +47,7 @@ curl -i https://radar-enem-api.onrender.com/
 # esperado: HTTP 200 com corpo JSON do Radar ENEM
 ```
 No Render, `healthCheckPath: /` monitora o serviço. Para validação ponta a ponta,
-abrir https://facilita-enem.vercel.app e conferir o carregamento dos dados.
+abrir https://facilita-enem-eta.vercel.app e conferir o carregamento dos dados.
 
 ## 6. Consulta de logs
 

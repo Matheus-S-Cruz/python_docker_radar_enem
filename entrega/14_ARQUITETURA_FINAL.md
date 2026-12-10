@@ -12,7 +12,7 @@ flowchart TD
     user([Usuário / navegador])
 
     subgraph vercel["Vercel — Hobby/Free (Frontend + Proxy)"]
-      front["Front-end React + Vite<br/>facilita-enem.vercel.app<br/>(arquivos estáticos via CDN)"]
+      front["Front-end React + Vite<br/>facilita-enem-eta.vercel.app<br/>(arquivos estáticos via CDN)"]
     end
 
     subgraph render["Render — Web Service Free (Backend)"]
@@ -32,7 +32,7 @@ flowchart TD
 
 ## Fluxo de ponta a ponta
 
-1. O usuário acessa o front no **Vercel** (`facilita-enem.vercel.app`), servido por CDN.
+1. O usuário acessa o front no **Vercel** (`facilita-enem-eta.vercel.app`), servido por CDN.
 2. O front chama a API por caminho **relativo** `/api/...`; o `vercel.json` **reescreve**
    para a API no Render — para o navegador, tudo vem do mesmo domínio (sem CORS).
 3. A **API FastAPI** no Render carrega a **Gold** (Parquet) em memória na primeira
