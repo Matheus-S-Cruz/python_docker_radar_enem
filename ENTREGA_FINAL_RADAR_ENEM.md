@@ -64,8 +64,10 @@ Logs de sucesso (200) e erro (500), `docker stats` repouso × carga e incidente 
 ![Chaos — recuperação e MTTR](aula_13_seguranca_iam_observabilidade/war-room/evidencias/print8b.png)
 
 ### Item 6 — Alerta operacional proposto
-Métrica: disponibilidade `/health` + taxa de 5xx. Limiar: `/health` falhando > 1 min
-**ou** 5xx > 5% em 5 min. Impacto e ação de resposta definidos.
+Métrica: disponibilidade da rota de health check — `/` em produção (Render usa
+`healthCheckPath: /`; a rota `/health` equivalente existe no contêiner de laboratório) —
++ taxa de 5xx. Limiar: health check falhando > 1 min **ou** 5xx > 5% em 5 min. Impacto e
+ação de resposta definidos.
 
 ![Alerta operacional](aula_13_seguranca_iam_observabilidade/war-room/evidencias/print9a.png)
 
@@ -164,7 +166,7 @@ pagos — o custo é zero por construção.
 
 - Repositório único, histórico versionado, **sem credenciais expostas** (Regra atendida).
 - Contribuição individual preenchida — os 3 integrantes com commit próprio.
-- URL pública e `/health` testados e ativos.
+- URL pública e health check de produção (rota `/`) testados e ativos.
 
 > **Como exportar em PDF:** abrir este arquivo na pré-visualização de Markdown
 > (VS Code / Codespace) e imprimir como PDF, ou usar a extensão "Markdown PDF".
