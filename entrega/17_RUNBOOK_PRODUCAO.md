@@ -57,7 +57,7 @@ abrir https://facilita-enem-eta.vercel.app e conferir o carregamento dos dados.
 ## 7. Monitoramento
 
 - **Render:** aba **Metrics** → CPU, memória (atenção: Gold ~400 MB vs. 512 MB do Free) e tempo de resposta.
-- Alerta operacional proposto (Item 6): `/health` != 200 por > 1 min **ou** taxa de 5xx > 5% em 5 min.
+- Alerta operacional proposto (Item 6): health check de produção (rota `/`) != 200 por > 1 min **ou** taxa de 5xx > 5% em 5 min.
 
 ## 8. Portas expostas
 
@@ -90,7 +90,7 @@ abrir https://facilita-enem-eta.vercel.app e conferir o carregamento dos dados.
    - **OOM / crash no boot:** conferir `ARROW_DEFAULT_MEMORY_POOL`/`MALLOC_ARENA_MAX`; reiniciar o serviço (**Manual Deploy → Restart**).
    - **Deploy quebrado:** **Rollback** para o último deploy saudável.
    - **Gold corrompida/removida:** restaurar via `git checkout` + redeploy.
-4. **Validar:** `curl` no `/health` retorna 200 e o site carrega os dados ponta a ponta.
+4. **Validar:** `curl -i https://radar-enem-api.onrender.com/` retorna 200 e o site carrega os dados ponta a ponta.
 5. **Registrar:** anotar causa raiz e tempo até recuperar (MTTR).
 
 > Referência do fluxo validado em laboratório: o Chaos Engineering da Aula 13
