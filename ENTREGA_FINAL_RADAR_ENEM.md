@@ -153,21 +153,3 @@ Recuperação validada no Chaos (MTTR 2 s).
 Laboratórios derrubados com `scripts/99_limpar.sh` após cada aula. Produção em plano
 **Free** (Render + Vercel), sem instâncias de teste soltas, volumes órfãos ou serviços
 pagos — o custo é zero por construção.
-
----
-
-## Conferência final
-
-| Bloco | Itens | Status |
-|-------|-------|--------|
-| 1 — Segurança/Redes/Observabilidade | 1–7 | ✅ completo, com prints |
-| 2 — Desempenho | 8–12 | ✅ completo, com medições reais |
-| 3 — Arquitetura/Persistência/Produção | 13–18 | ✅ completo |
-
-- Repositório único, histórico versionado, **sem credenciais expostas** (Regra atendida).
-- Contribuição individual preenchida — os 3 integrantes com commit próprio.
-- URL pública e health check de produção (rota `/`) testados e ativos.
-
-> **Como exportar em PDF:** abrir este arquivo na pré-visualização de Markdown
-> (VS Code / Codespace) e imprimir como PDF, ou usar a extensão "Markdown PDF".
-> Gerar a partir da raiz do repositório para que todas as imagens sejam encontradas.
